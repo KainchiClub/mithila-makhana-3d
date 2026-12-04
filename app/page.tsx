@@ -25,6 +25,8 @@ import {
   Flame,
   Droplets,
   Store,
+  Copy,
+  Check,
 } from "lucide-react";
 
 interface Product {
@@ -41,6 +43,8 @@ interface Product {
   description: string;
   nutrition: string;
 }
+
+const STORAGE_KEY = "mithila_products_v6_2";
 
 const DEFAULT_PRODUCTS: Product[] = [
   {
@@ -123,6 +127,7 @@ const DEFAULT_PRODUCTS: Product[] = [
 export default function Home() {
   const [storeMode, setStoreMode] = useState<"retail" | "wholesale">("retail");
   const [products, setProducts] = useState<Product[]>(DEFAULT_PRODUCTS);
+  const [draftProducts, setDraftProducts] = useState<Product[]>(DEFAULT_PRODUCTS);
   const [cart, setCart] = useState<{ [id: string]: number }>({});
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [pincode, setPincode] = useState("");
@@ -137,22 +142,56 @@ export default function Home() {
   const [showPinModal, setShowPinModal] = useState(false);
   const [pinInput, setPinInput] = useState("");
   const [isAdminOpen, setIsAdminOpen] = useState(false);
+  const [saveNotice, setSaveNotice] = useState<string | null>(null);
+  const [copiedPrices, setCopiedPrices] = useState(false);
+
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
   const [orderSuccess, setOrderSuccess] = useState(false);
 
   useEffect(() => {
-    const saved = localStorage.getItem("mithila_products_v6");
-    if (saved) {
-      try {
-        setProducts(JSON.parse(saved));
-      } catch {}
-    }
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setProducts(parsed);
+          setDraftProducts(parsed);
+        }
+      }
+    } catch {}
   }, []);
 
-  const saveProducts = (updated: Product[]) => {
-    setProducts(updated);
-    localStorage.setItem("mithila_products_v6", JSON.stringify(updated));
+  const openAdminWithDraft = () => {
+    setDraftProducts(products.map((item) => ({ ...item })));
+    setSaveNotice(null);
+    setIsAdminOpen(true);
+  };
+
+  const handleSaveAdminChanges = () => {
+    const cleaned = draftProducts.map((item) => ({
+      ...item,
+      price: Number.isFinite(Number(item.price)) && Number(item.price) >= 0 ? Number(item.price) : 0,
+      stock: Number.isFinite(Number(item.stock)) && Number(item.stock) >= 0 ? Number(item.stock) : 0,
+    }));
+    setProducts(cleaned);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cleaned));
+      setSaveNotice("Pricing & stock saved in this browser.");
+    } catch {
+      setSaveNotice("Updated on current screen (browser storage blocked).");
+    }
+  };
+
+  const copyPriceSummary = () => {
+    const summary = draftProducts
+      .map((p) => `${p.name} (${p.mode}): ₹${p.price} | Stock: ${p.stock}`)
+      .join("\n");
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(summary).catch(() => {});
+    }
+    setCopiedPrices(true);
+    setTimeout(() => setCopiedPrices(false), 2000);
   };
 
   const togglePlay = () => {
@@ -214,7 +253,7 @@ export default function Home() {
     if (pinInput === "2026") {
       setShowPinModal(false);
       setPinInput("");
-      setIsAdminOpen(true);
+      openAdminWithDraft();
     } else {
       alert("Incorrect PIN. Please try again.");
     }
@@ -293,7 +332,7 @@ export default function Home() {
       </header>
 
       {/* Full-Screen Cinematic Process Video Hero */}
-      <section className="relative w-full min-h-[82vh] sm:min-h-[88vh] overflow-hidden bg-[#120E0B] border-b border-[#261E18] flex flex-col justify-end">
+      <section className="relative w-full min-h-[82vh] sm:min-h-[88vh] overflow-hidden bg-[#120E0B] border-b border-[#261E18] flex flex-col justify-between">
         {!videoFailed ? (
           <video
             ref={videoRef}
@@ -318,10 +357,38 @@ export default function Home() {
           />
         )}
 
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0908] via-[#0B0908]/45 to-black/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0908] via-[#0B0908]/45 to-black/55" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0B0908]/85 via-[#0B0908]/35 to-transparent" />
 
-        <div className="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-8 flex flex-col justify-end pb-12 sm:pb-16 pt-24">
+        {/* Top Video Controls Bar */}
+        <div className="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-8 pt-4 flex items-center justify-between gap-2">
+          <span className="bg-black/65 backdrop-blur-md border border-[#D4AF37]/35 text-[#F4D58D] text-[11px] font-bold px-3.5 py-1.5 rounded-full tracking-wider">
+            LIVE PROCESS FILM
+          </span>
+
+          {!videoFailed && (
+            <div className="flex items-center gap-2">
+              <button
+                onClick={togglePlay}
+                className="bg-black/75 hover:bg-black text-[#F5E6C8] border border-[#D4AF37]/45 px-3 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 transition"
+                title={isPlaying ? "Pause Video" : "Play Video"}
+              >
+                {isPlaying ? <Pause className="w-3.5 h-3.5 text-[#D4AF37]" /> : <Play className="w-3.5 h-3.5 text-[#D4AF37]" />}
+                <span>{isPlaying ? "Pause" : "Play"}</span>
+              </button>
+              <button
+                onClick={toggleMute}
+                className="bg-black/75 hover:bg-black text-[#F5E6C8] border border-[#D4AF37]/45 px-3 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 transition"
+                title={isMuted ? "Unmute" : "Mute"}
+              >
+                {isMuted ? <VolumeX className="w-3.5 h-3.5 text-[#D4AF37]" /> : <Volume2 className="w-3.5 h-3.5 text-emerald-400" />}
+                <span>{isMuted ? "Sound Off" : "Sound On"}</span>
+              </button>
+            </div>
+          )}
+        </div>
+
+        <div className="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-8 flex flex-col justify-end pb-12 sm:pb-16 pt-16">
           <div className="max-w-2xl space-y-5">
             <div className="inline-flex items-center gap-2 bg-black/65 backdrop-blur-md border border-[#D4AF37]/50 text-[#F4D58D] px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase">
               <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
@@ -359,7 +426,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="mt-8 pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
+          <div className="mt-8 pt-5 border-t border-white/15">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 text-xs">
               <div className="flex items-center gap-2 text-[#E5DCD0]">
                 <Droplets className="w-4 h-4 text-[#D4AF37]" />
@@ -378,25 +445,6 @@ export default function Home() {
                 <span>04. Global Dispatch</span>
               </div>
             </div>
-
-            {!videoFailed && (
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={togglePlay}
-                  className="bg-black/70 hover:bg-black text-white border border-white/20 p-2.5 rounded-full transition"
-                  title={isPlaying ? "Pause Video" : "Play Video"}
-                >
-                  {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-                </button>
-                <button
-                  onClick={toggleMute}
-                  className="bg-black/70 hover:bg-black text-white border border-white/20 p-2.5 rounded-full transition"
-                  title={isMuted ? "Unmute" : "Mute"}
-                >
-                  {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-                </button>
-              </div>
-            )}
           </div>
         </div>
       </section>
@@ -646,7 +694,7 @@ export default function Home() {
             className="cursor-pointer select-none hover:text-[#D4AF37]"
             title="Double-click for Admin Vault"
           >
-            © 2026 MITHILA HERITAGE. v6.1
+            © 2026 MITHILA HERITAGE. v6.2
           </span>
           <span>Harvested & Roasted in Purnia, Bihar</span>
         </div>
@@ -809,8 +857,21 @@ export default function Home() {
               </button>
             </div>
 
+            {saveNotice && (
+              <div className="bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 px-4 py-2.5 rounded-2xl text-xs font-semibold flex items-center justify-between gap-2">
+                <span>{saveNotice}</span>
+                <button
+                  onClick={copyPriceSummary}
+                  className="bg-emerald-700/60 hover:bg-emerald-700 text-white px-2.5 py-1 rounded-lg flex items-center gap-1 shrink-0"
+                >
+                  {copiedPrices ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copiedPrices ? "Copied" : "Copy Prices"}</span>
+                </button>
+              </div>
+            )}
+
             <div className="space-y-4">
-              {products.map((prod, idx) => (
+              {draftProducts.map((prod, idx) => (
                 <div
                   key={prod.id}
                   className="bg-[#0B0908] p-4 rounded-2xl border border-[#2A211A] space-y-2.5"
@@ -823,9 +884,9 @@ export default function Home() {
                         type="number"
                         value={prod.price}
                         onChange={(e) => {
-                          const copy = [...products];
-                          copy[idx].price = Number(e.target.value);
-                          saveProducts(copy);
+                          const copy = [...draftProducts];
+                          copy[idx] = { ...copy[idx], price: Number(e.target.value) };
+                          setDraftProducts(copy);
                         }}
                         className="w-full bg-[#14100D] border border-[#362A21] rounded-lg px-2.5 py-1.5 mt-1 font-bold text-white"
                       />
@@ -836,9 +897,9 @@ export default function Home() {
                         type="number"
                         value={prod.stock}
                         onChange={(e) => {
-                          const copy = [...products];
-                          copy[idx].stock = Number(e.target.value);
-                          saveProducts(copy);
+                          const copy = [...draftProducts];
+                          copy[idx] = { ...copy[idx], stock: Number(e.target.value) };
+                          setDraftProducts(copy);
                         }}
                         className="w-full bg-[#14100D] border border-[#362A21] rounded-lg px-2.5 py-1.5 mt-1 font-bold text-white"
                       />
@@ -849,9 +910,9 @@ export default function Home() {
                         type="text"
                         value={prod.image}
                         onChange={(e) => {
-                          const copy = [...products];
-                          copy[idx].image = e.target.value;
-                          saveProducts(copy);
+                          const copy = [...draftProducts];
+                          copy[idx] = { ...copy[idx], image: e.target.value };
+                          setDraftProducts(copy);
                         }}
                         className="w-full bg-[#14100D] border border-[#362A21] rounded-lg px-2.5 py-1.5 mt-1 text-white"
                       />
@@ -861,13 +922,21 @@ export default function Home() {
               ))}
             </div>
 
-            <button
-              onClick={() => setIsAdminOpen(false)}
-              className="w-full bg-emerald-600 hover:bg-emerald-500 text-white py-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-2"
-            >
-              <Save className="w-4 h-4" />
-              <span>Save & Apply Live Changes</span>
-            </button>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <button
+                onClick={handleSaveAdminChanges}
+                className="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white py-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-2"
+              >
+                <Save className="w-4 h-4" />
+                <span>Save Pricing & Stock</span>
+              </button>
+              <button
+                onClick={() => setIsAdminOpen(false)}
+                className="sm:w-36 bg-[#241C16] hover:bg-[#31261E] text-[#F5E6C8] py-3 rounded-2xl font-bold text-sm"
+              >
+                Done / Close
+              </button>
+            </div>
           </div>
         </div>
       )}
