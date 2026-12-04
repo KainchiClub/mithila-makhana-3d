@@ -132,6 +132,7 @@ export default function Home() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
+  const [videoFailed, setVideoFailed] = useState(false);
 
   const [showPinModal, setShowPinModal] = useState(false);
   const [pinInput, setPinInput] = useState("");
@@ -155,9 +156,9 @@ export default function Home() {
   };
 
   const togglePlay = () => {
-    if (!videoRef.current) return;
+    if (!videoRef.current || videoFailed) return;
     if (videoRef.current.paused) {
-      videoRef.current.play();
+      videoRef.current.play().catch(() => {});
       setIsPlaying(true);
     } else {
       videoRef.current.pause();
@@ -166,7 +167,7 @@ export default function Home() {
   };
 
   const toggleMute = () => {
-    if (!videoRef.current) return;
+    if (!videoRef.current || videoFailed) return;
     videoRef.current.muted = !videoRef.current.muted;
     setIsMuted(videoRef.current.muted);
   };
@@ -292,21 +293,35 @@ export default function Home() {
       </header>
 
       {/* Full-Screen Cinematic Process Video Hero */}
-      <section className="relative w-full h-[82vh] sm:h-[88vh] overflow-hidden bg-black border-b border-[#261E18]">
-        <video
-          ref={videoRef}
-          src="/hero-process.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]"
-        />
+      <section className="relative w-full min-h-[82vh] sm:min-h-[88vh] overflow-hidden bg-[#120E0B] border-b border-[#261E18] flex flex-col justify-end">
+        {!videoFailed ? (
+          <video
+            ref={videoRef}
+            src="/hero-process.mp4"
+            poster="/pouch-retail.png"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            onError={() => {
+              setVideoFailed(true);
+              setIsPlaying(false);
+            }}
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+        ) : (
+          <img
+            src="/pouch-retail.png"
+            alt="Mithila Heritage Craft Showcase"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-70"
+          />
+        )}
 
         <div className="absolute inset-0 bg-gradient-to-t from-[#0B0908] via-[#0B0908]/45 to-black/50" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0B0908]/85 via-[#0B0908]/35 to-transparent" />
 
-        <div className="relative z-10 max-w-6xl mx-auto h-full px-4 sm:px-8 flex flex-col justify-end pb-12 sm:pb-16">
+        <div className="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-8 flex flex-col justify-end pb-12 sm:pb-16 pt-24">
           <div className="max-w-2xl space-y-5">
             <div className="inline-flex items-center gap-2 bg-black/65 backdrop-blur-md border border-[#D4AF37]/50 text-[#F4D58D] px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase">
               <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
@@ -364,22 +379,24 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <button
-                onClick={togglePlay}
-                className="bg-black/70 hover:bg-black text-white border border-white/20 p-2.5 rounded-full transition"
-                title={isPlaying ? "Pause Video" : "Play Video"}
-              >
-                {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-              </button>
-              <button
-                onClick={toggleMute}
-                className="bg-black/70 hover:bg-black text-white border border-white/20 p-2.5 rounded-full transition"
-                title={isMuted ? "Unmute" : "Mute"}
-              >
-                {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-              </button>
-            </div>
+            {!videoFailed && (
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={togglePlay}
+                  className="bg-black/70 hover:bg-black text-white border border-white/20 p-2.5 rounded-full transition"
+                  title={isPlaying ? "Pause Video" : "Play Video"}
+                >
+                  {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+                </button>
+                <button
+                  onClick={toggleMute}
+                  className="bg-black/70 hover:bg-black text-white border border-white/20 p-2.5 rounded-full transition"
+                  title={isMuted ? "Unmute" : "Mute"}
+                >
+                  {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -629,7 +646,7 @@ export default function Home() {
             className="cursor-pointer select-none hover:text-[#D4AF37]"
             title="Double-click for Admin Vault"
           >
-            © 2026 MITHILA HERITAGE. v6.0
+            © 2026 MITHILA HERITAGE. v6.1
           </span>
           <span>Harvested & Roasted in Purnia, Bihar</span>
         </div>
