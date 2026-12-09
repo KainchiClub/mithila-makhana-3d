@@ -46,7 +46,7 @@ interface Product {
   nutrition: string;
 }
 
-const STORAGE_KEY = "mithila_heritage_template_v6_3";
+const STORAGE_KEY = "mithila_heritage_template_v6_4";
 
 const INITIAL_PRODUCTS: Product[] = [
   // Retail - Classic Raw/Size Packs (3)
@@ -57,7 +57,7 @@ const INITIAL_PRODUCTS: Product[] = [
     tag: "250g Stand-Up Pouch",
     badge: "SIGNATURE EDITION",
     weight: "250g Matte Gold Zipper Pouch",
-    price: 299,
+    price: 399,
     stock: 140,
     inStock: true,
     mode: "retail",
@@ -73,7 +73,7 @@ const INITIAL_PRODUCTS: Product[] = [
     tag: "500g Value Pouch",
     badge: "MOST POPULAR",
     weight: "500g Matte Black & Gold Pouch",
-    price: 549,
+    price: 749,
     stock: 85,
     inStock: true,
     mode: "retail",
@@ -89,7 +89,7 @@ const INITIAL_PRODUCTS: Product[] = [
     tag: "1 KG Tall Reserve",
     badge: "LIMITED HARVEST",
     weight: "1 KG Luxury Tall Zipper Pouch",
-    price: 999,
+    price: 1499,
     stock: 50,
     inStock: true,
     mode: "retail",
@@ -107,7 +107,7 @@ const INITIAL_PRODUCTS: Product[] = [
     tag: "Artisanal Roasted • 150g",
     badge: "FLAVORED ROASTED",
     weight: "150g Matte Gold Zipper Pouch",
-    price: 199,
+    price: 229,
     stock: 120,
     inStock: true,
     mode: "retail",
@@ -856,7 +856,7 @@ export default function Home() {
             className="cursor-pointer select-none hover:text-[#D4AF37]"
             title="Double-click for Admin Vault"
           >
-            © 2026 MITHILA HERITAGE. v6.3
+            © 2026 MITHILA HERITAGE. v6.4
           </span>
           <span>Storefront Visualization Template</span>
         </div>
