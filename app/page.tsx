@@ -46,24 +46,24 @@ interface Product {
   nutrition: string;
 }
 
-const STORAGE_KEY = "mithila_heritage_template_v6_4";
+const STORAGE_KEY = "mithila_heritage_template_v6_6";
 
 const INITIAL_PRODUCTS: Product[] = [
-  // Retail - Classic Raw/Size Packs (3)
+  // Retail - Size Packs (New Black & Gold Pouch Packaging)
   {
     id: "ret-pack-250",
     name: "Mithila Classic Reserve — 250g",
     category: "packs",
     tag: "250g Stand-Up Pouch",
     badge: "SIGNATURE EDITION",
-    weight: "250g Matte Gold Zipper Pouch",
+    weight: "250g Black & Gold Pouch",
     price: 399,
     stock: 140,
     inStock: true,
     mode: "retail",
-    image: "/pouch-retail.png",
+    image: "/pouch-plain-roasted.jpg",
     description:
-      "Hand-selected 6 Suta+ snow-white GI-tagged Mithila makhana sealed in a luxury matte barrier pouch.",
+      "Hand-selected 6 Suta+ snow-white GI-tagged Mithila makhana sealed in our new matte black & gold stand-up pouch.",
     nutrition: "9.7g Protein • 0g Trans Fat • GI-Tagged Bihar",
   },
   {
@@ -72,14 +72,14 @@ const INITIAL_PRODUCTS: Product[] = [
     category: "packs",
     tag: "500g Value Pouch",
     badge: "MOST POPULAR",
-    weight: "500g Matte Black & Gold Pouch",
+    weight: "500g Black & Gold Pouch",
     price: 749,
     stock: 85,
     inStock: true,
     mode: "retail",
-    image: "/pouch-retail.png",
+    image: "/pouch-pink-salt.jpg",
     description:
-      "Extra-crunchy jumbo lotus pops sealed in moisture-lock pouches for extended pantry freshness.",
+      "Extra-crunchy jumbo lotus pops sealed in moisture-lock black & gold pouches for extended pantry freshness.",
     nutrition: "High Fiber • Gluten Free • Zero Preservatives",
   },
   {
@@ -88,65 +88,81 @@ const INITIAL_PRODUCTS: Product[] = [
     category: "packs",
     tag: "1 KG Tall Reserve",
     badge: "LIMITED HARVEST",
-    weight: "1 KG Luxury Tall Zipper Pouch",
+    weight: "1 KG Black & Gold Collector Pack",
     price: 1499,
     stock: 50,
     inStock: true,
     mode: "retail",
-    image: "/pouch-retail.png",
+    image: "/pouch-caramel-nut.jpg",
     description:
-      "Flagship 1 KG collector pouch filled with unbroken 24mm+ export-grade fox nuts.",
+      "Flagship 1 KG collector pack filled with unbroken 24mm+ export-grade fox nuts.",
     nutrition: "100% Natural • < 3.5% Moisture",
   },
 
-  // Retail - Flavored Roasted Segment (5)
+  // Retail - Final 8 Roasted & Flavored List
   {
-    id: "rst-himalayan-salt",
-    name: "Himalayan Pink Salt Roasted",
+    id: "rst-plain-roasted",
+    name: "Plain Roasted",
+    category: "roasted",
+    tag: "Plain Segment • 150g",
+    badge: "PLAIN CLASSIC",
+    weight: "150g Black & Gold Pouch",
+    price: 209,
+    stock: 130,
+    inStock: true,
+    mode: "retail",
+    image: "/pouch-plain-roasted.jpg",
+    description:
+      "Pure roasted makhana without added flavorings for buyers who prefer clean, natural crunch.",
+    nutrition: "Unflavored Pure Roast • Zero Added Spice",
+  },
+  {
+    id: "rst-pink-salt",
+    name: "Pink Salt Roasted",
     category: "roasted",
     tag: "Artisanal Roasted • 150g",
     badge: "FLAVORED ROASTED",
-    weight: "150g Matte Gold Zipper Pouch",
-    price: 229,
+    weight: "150g Black & Gold Pouch",
+    price: 219,
     stock: 120,
     inStock: true,
     mode: "retail",
-    image: "/pouch-retail.png",
+    image: "/pouch-pink-salt.jpg",
     description:
-      "Slow-roasted over clay hearths with pure pink rock salt for a clean, crisp gourmet snack.",
-    nutrition: "Low Sodium Crunch • Zero Refined Oil",
+      "Slow-roasted lotus pops lightly seasoned with Himalayan pink salt for a crisp everyday snack.",
+    nutrition: "Pink Salt Seasoning • Clean Crunch",
   },
   {
     id: "rst-peri-peri",
-    name: "Fiery Peri-Peri Roasted",
+    name: "Fiery Peri Peri Roasted",
     category: "roasted",
     tag: "Artisanal Roasted • 150g",
     badge: "SPICY FAVORITE",
-    weight: "150g Matte Gold Zipper Pouch",
-    price: 219,
+    weight: "150g Black & Gold Pouch",
+    price: 229,
     stock: 95,
     inStock: true,
     mode: "retail",
-    image: "/pouch-retail.png",
+    image: "/pouch-peri-peri.jpg",
     description:
-      "Bold chili-citrus spice blend tossed evenly over airy, hand-popped Mithila lotus seeds.",
-    nutrition: "Zesty Spice Blend • Guilt-Free Snack",
+      "Bold chili and zesty spice blend tossed evenly over crisp roasted Mithila makhana.",
+    nutrition: "Fiery Spice Blend • Crisp Texture",
   },
   {
     id: "rst-cheese-herb",
     name: "Creamy Cheese & Herb Roasted",
     category: "roasted",
-    tag: "Artisanal Roasted • 150g",
-    badge: "GOURMET PICK",
-    weight: "150g Matte Gold Zipper Pouch",
-    price: 229,
+    tag: "Premium Roasted • 150g",
+    badge: "PREMIUM EDITION",
+    weight: "150g Black & Gold Pouch",
+    price: 249,
     stock: 80,
     inStock: true,
     mode: "retail",
-    image: "/pouch-retail.png",
+    image: "/pouch-cheese-herb.jpg",
     description:
-      "Rich savory cheese notes balanced with aromatic herbs for a smooth, indulgent bite.",
-    nutrition: "Artisanal Seasoning • Crisp Texture",
+      "Rich savory cheese notes balanced with aromatic herbs for a smooth, indulgent snack.",
+    nutrition: "Creamy Cheese & Herb • Premium Bite",
   },
   {
     id: "rst-pudina-mint",
@@ -154,34 +170,66 @@ const INITIAL_PRODUCTS: Product[] = [
     category: "roasted",
     tag: "Artisanal Roasted • 150g",
     badge: "REFRESHING",
-    weight: "150g Matte Gold Zipper Pouch",
-    price: 209,
+    weight: "150g Black & Gold Pouch",
+    price: 215,
     stock: 110,
     inStock: true,
     mode: "retail",
-    image: "/pouch-retail.png",
+    image: "/pouch-pudina-mint.jpg",
     description:
-      "Cooling mint and tangy spice seasoning crafted for afternoon tea and evening cravings.",
-    nutrition: "Mint & Citrus Notes • Light & Airy",
+      "Refreshing mint and tangy seasoning crafted for light, crisp snacking anytime.",
+    nutrition: "Pudina & Tangy Notes • Light & Crisp",
   },
   {
     id: "rst-caramel-nut",
     name: "Golden Caramel & Nut Roasted",
     category: "roasted",
-    tag: "Artisanal Roasted • 150g",
-    badge: "LUXURY TREAT",
-    weight: "150g Matte Gold Zipper Pouch",
+    tag: "Premium Roasted • 150g",
+    badge: "PREMIUM TREAT",
+    weight: "150g Black & Gold Pouch",
     price: 249,
     stock: 65,
     inStock: true,
     mode: "retail",
-    image: "/pouch-retail.png",
+    image: "/pouch-caramel-nut.jpg",
     description:
-      "Delicate golden caramel glaze on crisp roasted makhana for a refined sweet-salty finish.",
-    nutrition: "Small-Batch Glazed • Signature Crunch",
+      "Golden caramel and nut finish on crunchy roasted makhana for a rich sweet-salty profile.",
+    nutrition: "Caramel & Nut Glaze • Signature Crunch",
+  },
+  {
+    id: "rst-tangy-tomato",
+    name: "Tangy Tomato",
+    category: "roasted",
+    tag: "Artisanal Roasted • 150g",
+    badge: "CHATKARA PICK",
+    weight: "150g Black & Gold Pouch",
+    price: 219,
+    stock: 90,
+    inStock: true,
+    mode: "retail",
+    image: "/pouch-tangy-tomato.jpg",
+    description:
+      "Tangy tomato-spiced roasted makhana with a distinct flavor profile separate from Peri Peri.",
+    nutrition: "Tangy Tomato Blend • Crisp Crunch",
+  },
+  {
+    id: "rst-chatpata-masala",
+    name: "Chatpata Masala",
+    category: "roasted",
+    tag: "Artisanal Roasted • 150g",
+    badge: "DESI SPICE",
+    weight: "150g Black & Gold Pouch",
+    price: 225,
+    stock: 100,
+    inStock: true,
+    mode: "retail",
+    image: "/pouch-chatpata-masala.jpg",
+    description:
+      "Classic Indian masala flavor with spice and tangy notes tailored for regional snack lovers.",
+    nutrition: "Desi Masala Blend • Light & Crunchy",
   },
 
-  // Wholesale Bulk Sacks
+  // Wholesale Bulk Sacks (Unchanged)
   {
     id: "whl-6suta",
     name: "6 Suta+ Export Grade Master Sack",
@@ -245,11 +293,11 @@ export default function Home() {
   const [newMode, setNewMode] = useState<"retail" | "wholesale">("retail");
   const [newCategory, setNewCategory] = useState<"packs" | "roasted" | "wholesale">("roasted");
   const [newBadge, setNewBadge] = useState("NEW FLAVOR");
-  const [newWeight, setNewWeight] = useState("150g Matte Gold Zipper Pouch");
+  const [newWeight, setNewWeight] = useState("150g Black & Gold Pouch");
   const [newPrice, setNewPrice] = useState("219");
   const [newStock, setNewStock] = useState("75");
   const [newInStock, setNewInStock] = useState(true);
-  const [newImage, setNewImage] = useState("/pouch-retail.png");
+  const [newImage, setNewImage] = useState("/pouch-pink-salt.jpg");
   const [newDescription, setNewDescription] = useState(
     "Small-batch Mithila makhana crafted for premium retail presentation."
   );
@@ -318,7 +366,7 @@ export default function Home() {
       stock: stockNum,
       inStock: stockNum > 0 ? newInStock : false,
       mode: resolvedMode,
-      image: newImage.trim() || "/pouch-retail.png",
+      image: newImage.trim() || "/pouch-pink-salt.jpg",
       description: newDescription.trim(),
       nutrition: newNutrition.trim(),
     };
@@ -421,11 +469,11 @@ export default function Home() {
   const faqs = [
     {
       q: "What is the difference between Classic Size Packs and Flavored Roasted Makhana?",
-      a: "Classic Size Packs (250g, 500g, 1 KG) showcase graded GI-tagged Mithila makhana sizes, while Flavored Roasted editions feature small-batch seasonings like Himalayan Pink Salt, Peri-Peri, Cheese & Herb, Pudina Mint, and Golden Caramel.",
+      a: "Classic Size Packs (250g, 500g, 1 KG) showcase graded GI-tagged Mithila makhana sizes, while Flavored Roasted editions feature Plain Roasted, Pink Salt, Fiery Peri Peri, Creamy Cheese & Herb, Tangy Pudina Mint, Golden Caramel & Nut, Tangy Tomato, and Chatpata Masala.",
     },
     {
       q: "Where is Mithila Heritage Makhana sourced and crafted?",
-      a: "Sourced from traditional wetlands in Bihar and crafted with care to highlight authentic texture, clean presentation, and export-ready visual appeal.",
+      a: "Sourced from traditional wetlands in Bihar and crafted to highlight authentic texture, clean presentation, and export-ready visual appeal.",
     },
     {
       q: "Can this storefront template be customized and handed over?",
@@ -486,7 +534,7 @@ export default function Home() {
           <video
             ref={videoRef}
             src="/hero-process.mp4"
-            poster="/pouch-retail.png"
+            poster="/pouch-pink-salt.jpg"
             autoPlay
             loop
             muted
@@ -500,7 +548,7 @@ export default function Home() {
           />
         ) : (
           <img
-            src="/pouch-retail.png"
+            src="/pouch-pink-salt.jpg"
             alt="Mithila Heritage Craft Showcase"
             className="absolute inset-0 w-full h-full object-cover object-center opacity-70"
           />
@@ -679,7 +727,7 @@ export default function Home() {
                     : "bg-[#14100D] border-[#2A211A] text-[#A89A8A] hover:text-white"
                 }`}
               >
-                Flavored Roasted (5 Varieties)
+                Flavored Roasted (8 Varieties)
               </button>
             </div>
           )}
@@ -856,7 +904,7 @@ export default function Home() {
             className="cursor-pointer select-none hover:text-[#D4AF37]"
             title="Double-click for Admin Vault"
           >
-            © 2026 MITHILA HERITAGE. v6.4
+            © 2026 MITHILA HERITAGE. v6.6
           </span>
           <span>Storefront Visualization Template</span>
         </div>
@@ -1248,7 +1296,9 @@ export default function Home() {
                 </div>
 
                 <div>
-                  <label className="text-[#9C8E7E]">Packaging Image Path (/pouch-retail.png, /sack-wholesale.png, or URL)</label>
+                  <label className="text-[#9C8E7E]">
+                    Packaging Image Path (/pouch-pink-salt.jpg, /sack-wholesale.png, or URL)
+                  </label>
                   <input
                     type="text"
                     value={newImage}
